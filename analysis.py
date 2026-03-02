@@ -1,0 +1,17 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv("data/netflix_titles.csv")
+print(df.head())
+print (df.tail())
+print (df.info())
+print ("\nmovies vs tv shows")
+print(df["type"].value_counts())
+print ("\nmost common ratings:")
+print(df["rating"].value_counts())
+print("\nreleases per year:")
+print(df["release_year"].value_counts().sort_index())
+df["release_year"].value_counts().sort_index().plot(kind="line")
+plt.title("netflix titles released per year")
+plt.xlabel("year")
+plt.ylabel("number of titles")
+plt.show()
